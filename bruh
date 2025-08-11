@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Export Utility</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #0f0;
+            font-family: 'Courier New', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        #console {
+            width: 80%;
+            max-width: 800px;
+            height: 80%;
+            background-color: #111;
+            border: 2px solid #0f0;
+            padding: 20px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .blink {
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div id="console"></div>
+    <script>
+        // Trigger download of a dummy file disguised as a data archive
+        const dummyFileContent = "This is a harmless dummy file for a prank. No data is actually exported. Just a joke!";
+        const blob = new Blob([dummyFileContent], { type: 'text/plain' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'exported_data.zip.txt'; // Looks like a ZIP but is a .txt
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        // Fake console output for data export
+        const consoleDiv = document.getElementById('console');
+        const messages = [
+            'Initializing Data Export Utility v3.2.1...',
+            'Scanning system for user data... [OK]',
+            'Accessing directory: /user/documents... [SUCCESS]',
+            'Collecting: emails, contacts, files...',
+            'Compressing data into archive... [STARTED]',
+            'Processing: ' + btoa('personal_data_' + Math.random().toString(36).substring(2)) + '... 25% complete',
+            'Accessing cloud storage credentials... [SIMULATED]',
+            'Processing: ' + btoa('financial_records_' + Math.random().toString(36).substring(2)) + '... 50% complete',
+            'Establishing connection to export server: 172.16.254.10...',
+            'Processing: ' + btoa('private_files_' + Math.random().toString(36).substring(2)) + '... 75% complete',
+            'Finalizing data package... [SIMULATED]',
+            'Export complete: exported_data.zip generated.',
+            "Type 'exit' to close this window."
+        ];
+
+        let index = 0;
+        function typeMessage() {
+            if (index < messages.length) {
+                consoleDiv.innerHTML += messages[index] + '\n';
+                consoleDiv.scrollTop = consoleDiv.scrollHeight;
+                index++;
+                setTimeout(typeMessage, Math.random() * 800 + 400);
+            } else {
+                consoleDiv.innerHTML += '<span class="blink">_</span>';
+                document.addEventListener('keydown', (e) => {
+                    if (e.key.toLowerCase() === 'exit') {
+                        window.close();
+                    }
+                });
+            }
+        }
+
+        // Fake async export process
+        async function fakeExport() {
+            for (let i = 0; i < 3; i++) {
+                await new Promise(resolve => setTimeout(() => resolve('0x' + Math.random().toString(16).slice(2)), 1000));
+            }
+        }
+        fakeExport();
+
+        // Start typing effect
+        setTimeout(typeMessage, 500);
+
+        // Prevent immediate window close
+        window.onbeforeunload = () => 'Data export in progress. Exit now?';
+    </script>
+</body>
+</html>
